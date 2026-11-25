@@ -87,6 +87,11 @@ with its own MIT licences — see [vendor/README.md](vendor/README.md).
 
 **Related tools:** [Topo](https://topo.carino.systems/) · [Ping](https://ping.carino.systems/) · [Hardware](https://hardware.carino.systems/)
 
+## Dependencies per platform
+
+Use: any current browser on Linux, macOS or Windows, nothing to install. To run a copy locally,
+serve this folder with `python3 -m http.server` and open http://localhost:8000/.
+
 ## Licensing
 
 **Mine — GNU Affero General Public License v3.0 or later.** Everything in this
