@@ -34,6 +34,7 @@
        (shared across *.carino.systems) > localStorage > Gold & Black. -->
   <meta name="theme-color" content="#050505" id="carinoThemeColor">
   <script>
+  // @license magnet:?xt=urn:btih:0b31508aeb0634b347b8270c7bee4d411b5d4109&dn=agpl-3.0.txt AGPL-3.0-or-later
   (function () {
     var d = document.documentElement, t = null;
     function pick(v) { return v === 'gold' ? 'gold' : (v === 'color' || v === 'colour') ? 'color' : null; }
@@ -46,6 +47,7 @@
     var meta = document.getElementById('carinoThemeColor');
     if (meta) meta.content = t === 'gold' ? '#050505' : (dark ? '#0e1420' : '#eef3fc');
   })();
+  // @license-end
   </script>
   <link rel="stylesheet" href="vendor/codemirror-5.65.13.min.css">
   <link rel="stylesheet" href="vendor/codemirror-theme-material-darker.min.css">
@@ -447,15 +449,19 @@
 <div data-carino-about hidden>
   <p data-i18n>Runs in your browser. Nothing you add here is uploaded.</p>
 </div>
+<!-- The navbar's About window shows this in its Licence tab. -->
+<div data-carino-licence hidden>
+  <p class="cn-third"><span data-i18n>JavaScript: every script this page runs is free software, listed with its licence and source for GNU LibreJS.</span> <a href="jslicense.html" rel="jslicense">jslicense.html</a></p>
+</div>
 
 
 <div class="cs-right" data-carino-actions>
   <button type="button" class="cs-btn ws-toggle cs-menu" data-ws-toggle data-priority="1" title="Show controls" aria-label="Show controls">☰ <span class="ws-toggle-lbl" data-i18n>Controls</span></button>
   <span id="navActions" class="nav-actions">
-    <button onclick="validateYaml()" class="cs-btn" title="Validate" data-i18n>Validate</button>
-    <button onclick="copyToClipboard()" class="cs-btn" title="Copy" data-i18n>Copy</button>
-    <button onclick="downloadYaml()" class="cs-btn" data-priority="1" title="Download" data-i18n>Download</button>
-    <button onclick="downloadAll()" class="cs-btn hidden" id="dlAllBtn" title="Download all" data-i18n>Download all</button>
+    <button data-action="validateYaml" class="cs-btn" title="Validate" data-i18n>Validate</button>
+    <button data-action="copyToClipboard" class="cs-btn" title="Copy" data-i18n>Copy</button>
+    <button data-action="downloadYaml" class="cs-btn" data-priority="1" title="Download" data-i18n>Download</button>
+    <button data-action="downloadAll" class="cs-btn hidden" id="dlAllBtn" title="Download all" data-i18n>Download all</button>
   </span>
 </div>
 
@@ -479,17 +485,17 @@
     <h3 data-i18n>Backend</h3>
     <div class="tpl-hint" id="backendHint"></div>
     <div class="backend-grid">
-      <button class="template-button active" data-be="netplan"  onclick="setBackend('netplan')">Netplan</button>
-      <button class="template-button"        data-be="networkd" onclick="setBackend('networkd')">networkd</button>
-      <button class="template-button"        data-be="nm"       onclick="setBackend('nm')">Network<wbr>Manager</button>
+      <button class="template-button active" data-be="netplan"  data-action="setBackend">Netplan</button>
+      <button class="template-button"        data-be="networkd" data-action="setBackend">networkd</button>
+      <button class="template-button"        data-be="nm"       data-action="setBackend">Network<wbr>Manager</button>
     </div>
-    <button class="template-button cmp-btn" id="cmpToggle" onclick="toggleCompare()" data-i18n>⬌ Side-by-side configs</button>
+    <button class="template-button cmp-btn" id="cmpToggle" data-action="toggleCompare" data-i18n>⬌ Side-by-side configs</button>
     <div class="cmp-picker" id="cmpPicker" hidden>
-      <label class="if-chk"><input type="checkbox" class="cmp-be" value="netplan" checked onchange="renderCompare()"> Netplan</label>
-      <label class="if-chk"><input type="checkbox" class="cmp-be" value="networkd" checked onchange="renderCompare()"> networkd</label>
-      <label class="if-chk"><input type="checkbox" class="cmp-be" value="nm" checked onchange="renderCompare()"> NM</label>
+      <label class="if-chk"><input type="checkbox" class="cmp-be" value="netplan" checked data-change="renderCompare"> Netplan</label>
+      <label class="if-chk"><input type="checkbox" class="cmp-be" value="networkd" checked data-change="renderCompare"> networkd</label>
+      <label class="if-chk"><input type="checkbox" class="cmp-be" value="nm" checked data-change="renderCompare"> NM</label>
     </div>
-    <button class="template-button eval-btn" onclick="toggleEval()" data-i18n>⇄ Compare all three</button>
+    <button class="template-button eval-btn" data-action="toggleEval" data-i18n>⇄ Compare all three</button>
 
     <h3 data-i18n>Template</h3>
     <div class="tpl-hint" id="tplHint"></div>
@@ -497,8 +503,8 @@
 
     <h3 class="sub" data-i18n>Address families</h3>
     <div class="fam-row">
-      <label class="if-chk"><input type="checkbox" id="famV4" checked onchange="setFamily()"> IPv4</label>
-      <label class="if-chk"><input type="checkbox" id="famV6" onchange="setFamily()"> IPv6</label>
+      <label class="if-chk"><input type="checkbox" id="famV4" checked data-change="setFamily"> IPv4</label>
+      <label class="if-chk"><input type="checkbox" id="famV6" data-change="setFamily"> IPv6</label>
     </div>
 
     <h3 class="sub" data-i18n>Modules</h3>
@@ -506,7 +512,7 @@
     <div class="module-grid" id="moduleGrid"></div>
 
     <h3 class="sub" data-i18n>Load an example</h3>
-    <select id="exampleSel" class="if-type" onchange="loadExample(this.value)" style="width:100%; padding:0.4rem;" title="A canonical netplan scenario — replaces your current setup, comparable across all three backends.">
+    <select id="exampleSel" class="if-type" data-change="loadExample" style="width:100%; padding:0.4rem;" title="A canonical netplan scenario — replaces your current setup, comparable across all three backends.">
       <option value="">Load example…</option>
     </select>
 
@@ -514,7 +520,7 @@
       <h3 class="sub" data-i18n>Interfaces</h3>
       <div class="tpl-hint" data-i18n>Your real NICs — replace the Ethernet/Wi-Fi examples.</div>
       <div id="ifaceList"></div>
-      <button class="template-button" id="addIfaceBtn" onclick="addIface()" data-i18n>+ Add interface</button>
+      <button class="template-button" id="addIfaceBtn" data-action="addIface" data-i18n>+ Add interface</button>
     </div>
 
   </aside>
@@ -533,11 +539,11 @@
 </div>
 
 <!-- Evaluate dialog: how the three actually compare -->
-<div id="evalOverlay" class="modal-scrim" hidden onclick="if(event.target===this)toggleEval()">
+<div id="evalOverlay" class="modal-scrim" hidden data-action="evalBackdrop">
   <div class="modal eval-box" role="dialog" aria-modal="true" aria-labelledby="evalTitle">
     <div class="modal-head">
       <div class="modal-title" id="evalTitle" data-i18n>Which one should run this machine?</div>
-      <button class="modal-x" onclick="toggleEval()" title="Close" aria-label="Close">✕</button>
+      <button class="modal-x" data-action="toggleEval" title="Close" aria-label="Close">✕</button>
     </div>
     <div class="modal-body">
       <p class="eval-lede" id="evalLede"></p>
@@ -557,6 +563,7 @@
 <script src="js/backends.js"></script>
 
 <script>
+  // @license magnet:?xt=urn:btih:0b31508aeb0634b347b8270c7bee4d411b5d4109&dn=agpl-3.0.txt AGPL-3.0-or-later
   const baseTemplate = `# Netplan configuration file
 # This file defines network interfaces using Netplan.
 # Steps to apply:
@@ -1805,6 +1812,29 @@ async function encodeShareFragment(json) {
   renderIfaces();
   setBackend("netplan");
   setTemplate(currentTemplate);
+
+  // ---- control wiring ----
+  // Markup controls name their handler in data-action (click) or data-change
+  // (change) rather than inline on*= attributes, which LibreJS can't vet.
+  // One delegated listener per event; each gets the element it was found on.
+  const CLICK_ACTIONS = {
+    validateYaml, copyToClipboard, downloadYaml, downloadAll, toggleCompare, toggleEval, addIface,
+    setBackend: (el) => setBackend(el.dataset.be),
+    evalBackdrop: (el, e) => { if (e.target === el) toggleEval(); },   // only the scrim itself, not the card
+  };
+  const CHANGE_ACTIONS = {
+    renderCompare, setFamily,
+    loadExample: (el) => loadExample(el.value),
+  };
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-action]");
+    if (el && CLICK_ACTIONS[el.dataset.action]) CLICK_ACTIONS[el.dataset.action](el, e);
+  });
+  document.addEventListener("change", (e) => {
+    const el = e.target.closest("[data-change]");
+    if (el && CHANGE_ACTIONS[el.dataset.change]) CHANGE_ACTIONS[el.dataset.change](el, e);
+  });
+  // @license-end
 </script>
 
 <script src="carino-navbar.js" data-app="Netplan" data-repo="NetplanConfig" data-license="AGPL-3.0" defer></script>
